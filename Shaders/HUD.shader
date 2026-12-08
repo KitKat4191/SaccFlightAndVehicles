@@ -11,6 +11,7 @@ Shader "SaccFlight/HUDStencil" {
         Stencil{
             Ref 1
             Comp equal
+            ReadMask 1
             Pass Keep
         }
         Pass
