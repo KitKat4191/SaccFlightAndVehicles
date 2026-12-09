@@ -83,7 +83,7 @@ namespace SaccFlightAndVehicles
         {
             JumpTime = Time.time;
             SendCustomNetworkEvent(VRC.Udon.Common.Interfaces.NetworkEventTarget.All, nameof(Jump_Event));
-            VehicleRigidBody.AddForce(VehicleTransform.up * JumpForce, ForceMode.VelocityChange);
+            SaccForce.AddForce(VehicleRigidBody, VehicleTransform.up * JumpForce, true);
             SendCustomEventDelayedFrames(nameof(JumpLoop), 1);
         }
         public void Jump_Event()
@@ -95,7 +95,7 @@ namespace SaccFlightAndVehicles
         {
             if (TriggerLastFrame)
             {
-                VehicleRigidBody.AddForce(VehicleTransform.up * HoldJumpForce * Time.deltaTime, ForceMode.VelocityChange);
+                SaccForce.AddForce(VehicleRigidBody, VehicleTransform.up * HoldJumpForce * Time.deltaTime, true);
 
                 if (Time.time - JumpTime < MaxJumpLengthSecs)
                 {

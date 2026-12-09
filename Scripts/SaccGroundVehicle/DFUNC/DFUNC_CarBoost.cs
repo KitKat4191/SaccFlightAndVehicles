@@ -261,7 +261,7 @@ namespace SaccFlightAndVehicles
             {
                 if (ApplyBoostForce)
                 {
-                    VehicleRigidbody.AddForceAtPosition(Boosting * BoostForce * BoostPoint.forward, BoostPoint.position, ForceMode.Acceleration);
+                    SaccForce.AddForceAtPosition(VehicleRigidbody, Boosting * BoostForce * BoostPoint.forward, BoostPoint.position, false);
                     if (UseMainFuel)
                     {
                         SGVControl.SetProgramVariable("Fuel", (float)SGVControl.GetProgramVariable("Fuel") - (MainFuelUsePerSecond * Time.deltaTime * Boosting));

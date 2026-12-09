@@ -109,7 +109,7 @@ namespace SaccFlightAndVehicles
                 LocalLaunchPoint = EntityControl.transform.InverseTransformDirection(transform.position - EntityControl.transform.position);
             else
                 LocalLaunchPoint = transform.position;
-            AGMRigid.velocity += ThrowSpaceVehicle ? EntityControl.transform.TransformDirection(ThrowVelocity) : transform.TransformDirection(ThrowVelocity);
+            AGMRigid.linearVelocity += ThrowSpaceVehicle ? EntityControl.transform.TransformDirection(ThrowVelocity) : transform.TransformDirection(ThrowVelocity);
             TargetTransform = (Transform)AGMLauncherControl.GetProgramVariable("TrackedTransform");
             TargetOffset = (Vector3)AGMLauncherControl.GetProgramVariable("TrackedObjectOffset");
             if (MaxLifetime == 0)
@@ -163,7 +163,7 @@ namespace SaccFlightAndVehicles
             if (StartTrack && Vector3.Angle(transform.forward, missileToTargetVector) < LockAngle)
             {
                 Vector3 TargetDirNormalized = missileToTargetVector.normalized * TargetVectorExtension;
-                Vector3 MissileVelNormalized = AGMRigid.velocity.normalized;
+                Vector3 MissileVelNormalized = AGMRigid.linearVelocity.normalized;
                 Vector3 MissileForward = transform.forward;
                 Vector3 targetDirection = TargetDirNormalized - MissileVelNormalized;
                 Vector3 RotationAxis = Vector3.Cross(MissileForward, targetDirection);
@@ -174,9 +174,9 @@ namespace SaccFlightAndVehicles
         }
         void FixedUpdate()
         {
-            float sidespeed = Vector3.Dot(AGMRigid.velocity, transform.right);
-            float downspeed = Vector3.Dot(AGMRigid.velocity, transform.up);
-            AGMRigid.AddRelativeForce(new Vector3(-sidespeed * AirPhysicsStrength, -downspeed * AirPhysicsStrength, 0), ForceMode.Acceleration);
+            float sidespeed = Vector3.Dot(AGMRigid.linearVelocity, transform.right);
+            float downspeed = Vector3.Dot(AGMRigid.linearVelocity, transform.up);
+            SaccForce.AddRelativeForce(AGMRigid, new Vector3(-sidespeed * AirPhysicsStrength, -downspeed * AirPhysicsStrength, 0), false);
         }
         public void StartTracking()
         { StartTrack = true; }
@@ -282,7 +282,7 @@ namespace SaccFlightAndVehicles
             if (AGMRigid)
             {
                 AGMRigid.constraints = RigidbodyConstraints.FreezePosition;
-                AGMRigid.velocity = Vector3.zero;
+                AGMRigid.linearVelocity = Vector3.zero;
             }
             Exploding = true;
             if (hitwater && WaterExplosionSounds.Length > 0)
@@ -364,7 +364,7 @@ namespace SaccFlightAndVehicles
                         if (DamageFalloff > 0)
                         {
                             if (!thisRB.isKinematic && Networking.IsOwner(thisRB.gameObject))
-                                thisRB.AddForce(KnockbackStrength_rigidbody * DamageFalloff * explosionDirRB.normalized, KnockbackIgnoreMass ? ForceMode.VelocityChange : ForceMode.Impulse);
+                                thisRB.AddForce(KnockbackStrength_rigidbody * DamageFalloff * (KnockbackIgnoreMass ? thisRB.mass : 1f) * explosionDirRB.normalized, ForceMode.Impulse);
                             if (IsOwner)
                             {
                                 SaccEntity hitEntity = thisRB.GetComponent<SaccEntity>();

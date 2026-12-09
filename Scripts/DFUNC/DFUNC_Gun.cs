@@ -350,11 +350,11 @@ namespace SaccFlightAndVehicles
             {
                 if (!GunRecoilEmpty)
                 {
-                    VehicleRigidbody.AddRelativeForce(-Vector3.forward * RecoilForce, ForceMode.Acceleration);
+                    SaccForce.AddRelativeForce(VehicleRigidbody, -Vector3.forward * RecoilForce, false);
                 }
                 else
                 {
-                    VehicleRigidbody.AddForceAtPosition(-GunRecoilEmpty.forward * RecoilForce, GunRecoilEmpty.position, ForceMode.Acceleration);
+                    SaccForce.AddForceAtPosition(VehicleRigidbody, -GunRecoilEmpty.forward * RecoilForce, GunRecoilEmpty.position, false);
                 }
             }
             if (!IsOwner) return;

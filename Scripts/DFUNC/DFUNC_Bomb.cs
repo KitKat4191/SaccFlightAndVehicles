@@ -420,9 +420,9 @@ namespace SaccFlightAndVehicles
                     if (BombRB)
                     {
                         if (SAVControl)
-                        { BombRB.velocity = (Vector3)SAVControl.GetProgramVariable("CurrentVel"); }
+                        { BombRB.linearVelocity = (Vector3)SAVControl.GetProgramVariable("CurrentVel"); }
                         else
-                        { BombRB.velocity = VehicleRigid.velocity; }
+                        { BombRB.linearVelocity = VehicleRigid.linearVelocity; }
                     }
                 }
                 UdonSharpBehaviour USB = NewBomb.GetComponent<UdonSharpBehaviour>();
@@ -440,7 +440,7 @@ namespace SaccFlightAndVehicles
             if (EntityControl.IsOwner && !Held && Recoil > 0)
             {
                 if (!EntityControl.Piloting) { EntityControl.SendEventToExtensions("SFEXT_L_WakeUp"); }
-                VehicleRigid.AddForceAtPosition(-RecoilDirection.forward * Recoil, RecoilDirection.position, ForceMode.VelocityChange);
+                SaccForce.AddForceAtPosition(VehicleRigid, -RecoilDirection.forward * Recoil, RecoilDirection.position, true);
             }
             if (LaunchSound_Interior)
             {

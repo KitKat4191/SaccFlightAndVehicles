@@ -752,8 +752,8 @@ namespace SaccFlightAndVehicles
                 Occupied = true;
                 if (!UsingManualSync)
                 {
-                    VehicleRigidbody.drag = 0;
-                    VehicleRigidbody.angularDrag = 0;
+                    VehicleRigidbody.linearDamping = 0;
+                    VehicleRigidbody.angularDamping = 0;
                 }
             }
             else
@@ -762,16 +762,16 @@ namespace SaccFlightAndVehicles
                 {
                     if (!UsingManualSync)
                     {
-                        VehicleRigidbody.drag = 0;
-                        VehicleRigidbody.angularDrag = 0;
+                        VehicleRigidbody.linearDamping = 0;
+                        VehicleRigidbody.angularDamping = 0;
                     }
                 }
                 else
                 {
                     if (!UsingManualSync)
                     {
-                        VehicleRigidbody.drag = 9999;
-                        VehicleRigidbody.angularDrag = 9999;
+                        VehicleRigidbody.linearDamping = 9999;
+                        VehicleRigidbody.angularDamping = 9999;
                     }
                 }
             }
@@ -966,7 +966,7 @@ namespace SaccFlightAndVehicles
                 }
 
                 //synced variables because rigidbody values aren't accessable by non-owner players
-                CurrentVel = VehicleRigidbody.velocity;//CurrentVel is set by SAV_SyncScript for non owners
+                CurrentVel = VehicleRigidbody.linearVelocity;//CurrentVel is set by SAV_SyncScript for non owners
                 if (Piloting)
                 {
                     if (!_DisablePhysicsAndInputs)
@@ -1369,13 +1369,13 @@ namespace SaccFlightAndVehicles
 #if UNITY_EDITOR
             if (SetVel)
             {
-                VehicleRigidbody.velocity = VelToSet;
+                VehicleRigidbody.linearVelocity = VelToSet;
             }
 #endif
             if (IsOwner)
             {
                 float DeltaTime = Time.fixedDeltaTime;
-                Speed = VehicleRigidbody.velocity.magnitude;
+                Speed = VehicleRigidbody.linearVelocity.magnitude;
                 if (Piloting)
                 {
                     WindAndAoA();
@@ -1630,7 +1630,7 @@ namespace SaccFlightAndVehicles
 
                 if (Asleep) { return; }
 
-                Vector3 VehicleVel = VehicleRigidbody.velocity;
+                Vector3 VehicleVel = VehicleRigidbody.linearVelocity;
                 if (!_DisablePhysicsApplication)
                 {
                     // I tried changing ForceMode to Acceleration but for some reason the results are different,
@@ -1644,12 +1644,12 @@ namespace SaccFlightAndVehicles
                     }
                     else
                     {
-                        VehicleRigidbody.velocity = Vector3.Lerp(VehicleVel, FinalWind * StillWindMulti * Atmosphere, 1 - Mathf.Pow(0.5f, (AirFriction + SoundBarrier) * ExtraDrag * 90 * DeltaTime));
+                        VehicleRigidbody.linearVelocity = Vector3.Lerp(VehicleVel, FinalWind * StillWindMulti * Atmosphere, 1 - Mathf.Pow(0.5f, (AirFriction + SoundBarrier) * ExtraDrag * 90 * DeltaTime));
                     }
                     if (wrecked)
                     {
                         float negHealthPc = Mathf.Clamp01(Health / ExplodeHealth);
-                        VehicleRigidbody.AddRelativeTorque(wreckedSpinForce_ * negHealthPc * /* StillWintMulti requires EngineOn + Grounded, so: */ Mathf.Min(AirSpeed * .1f, 1), ForceMode.Acceleration);
+                        SaccForce.AddRelativeTorque(VehicleRigidbody, wreckedSpinForce_ * negHealthPc * /* StillWintMulti requires EngineOn + Grounded, so: */ Mathf.Min(AirSpeed * .1f, 1), false);
                         if (CenterOfLift)
                             VehicleRigidbody.AddForceAtPosition(VehicleTransform.rotation * LiftAcc * RBMass, CenterOfLift.position, ForceMode.Force);
                         else
@@ -1804,12 +1804,12 @@ namespace SaccFlightAndVehicles
             {
                 LiftAcc = ThrustAcc = Vector3.zero;
                 VehicleTorque = Vector3.zero;
-                VehicleRigidbody.velocity = Vector3.zero;
+                VehicleRigidbody.linearVelocity = Vector3.zero;
                 VehicleRigidbody.angularVelocity = Vector3.zero;
                 if (!UsingManualSync)
                 {
-                    VehicleRigidbody.drag = 9999;
-                    VehicleRigidbody.angularDrag = 9999;
+                    VehicleRigidbody.linearDamping = 9999;
+                    VehicleRigidbody.angularDamping = 9999;
                 }
                 Health = FullHealth;//turns off low health smoke
                 Fuel = FullFuel;
@@ -1862,12 +1862,12 @@ namespace SaccFlightAndVehicles
         }
         public void SetRespawnPos()
         {
-            VehicleRigidbody.drag = 0;
-            VehicleRigidbody.angularDrag = 0;
+            VehicleRigidbody.linearDamping = 0;
+            VehicleRigidbody.angularDamping = 0;
             LiftAcc = ThrustAcc = Vector3.zero;
             VehicleTorque = Vector3.zero;
             VehicleRigidbody.angularVelocity = Vector3.zero;
-            VehicleRigidbody.velocity = Vector3.zero;
+            VehicleRigidbody.linearVelocity = Vector3.zero;
             if (InEditor || UsingManualSync)
             {
                 VehicleTransform.localPosition = EntityControl.Spawnposition;
@@ -2256,7 +2256,7 @@ namespace SaccFlightAndVehicles
             {
                 //missiles cause a torque
                 Vector3 explosionforce = new Vector3(Random.Range(-MissilePushForce, MissilePushForce), Random.Range(-MissilePushForce, MissilePushForce), Random.Range(-MissilePushForce, MissilePushForce) * EntityControl.LastHitDamage) / FullHealth;
-                VehicleRigidbody.AddTorque(explosionforce, ForceMode.VelocityChange);
+                SaccForce.AddTorque(VehicleRigidbody, explosionforce, true);
             }
         }
         private float LastCollisionTime;
@@ -2378,8 +2378,8 @@ namespace SaccFlightAndVehicles
             }
             if (!UsingManualSync)
             {
-                VehicleRigidbody.drag = 0;
-                VehicleRigidbody.angularDrag = 0;
+                VehicleRigidbody.linearDamping = 0;
+                VehicleRigidbody.angularDamping = 0;
             }
             SetupGCalcValues();
         }
@@ -2389,8 +2389,8 @@ namespace SaccFlightAndVehicles
             EnableLiftSurfaces(false);
             if (!UsingManualSync)
             {
-                VehicleRigidbody.drag = 9999;
-                VehicleRigidbody.angularDrag = 9999;
+                VehicleRigidbody.linearDamping = 9999;
+                VehicleRigidbody.angularDamping = 9999;
             }
         }
         public void SFEXT_O_PilotEnter()
@@ -2418,7 +2418,7 @@ namespace SaccFlightAndVehicles
             GDamageToTake = 0f;
             VertGs = 0;
             AllGs = 0;
-            VehicleRigidbody.velocity = CurrentVel;
+            VehicleRigidbody.linearVelocity = CurrentVel;
             LastFrameVel = CurrentVel;
             if (EngineOnOnEnter && Fuel > 0 && !_PreventEngineToggle && !wrecked)
             {
@@ -2532,7 +2532,7 @@ namespace SaccFlightAndVehicles
             float gustz = TimeGustiness + (VehicleTransform.position.z * WindTurbulanceScale);
             FinalWind = Vector3.Normalize(new Vector3((Mathf.PerlinNoise(gustx + 9000, gustz) - .5f), /* (Mathf.PerlinNoise(gustx - 9000, gustz - 9000) - .5f) */0, (Mathf.PerlinNoise(gustx, gustz + 9999) - .5f))) * WindGustStrength;
             FinalWind = (FinalWind + Wind) * Atmosphere;
-            AirVel = VehicleRigidbody.velocity - (FinalWind * StillWindMulti);
+            AirVel = VehicleRigidbody.linearVelocity - (FinalWind * StillWindMulti);
             AirSpeed = AirVel.magnitude;
             Vector3 VecForward = VehicleTransform.forward;
             AngleOfAttackPitch = Vector3.SignedAngle(VecForward, Vector3.ProjectOnPlane(AirVel, VehicleTransform.right), VehicleTransform.right) - ZeroLiftAoA;

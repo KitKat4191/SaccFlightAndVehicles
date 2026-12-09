@@ -55,7 +55,7 @@ namespace SaccFlightAndVehicles
                 GEDEBUGVEC = GroundEffect;
 #endif
             }
-            VehicleRigidbody.AddForceAtPosition(transform.up * liftForce + GroundEffect, transform.position, ForceMode.Acceleration);
+            SaccForce.AddForceAtPosition(VehicleRigidbody, transform.up * liftForce + GroundEffect, transform.position, false);
 #if UNITY_EDITOR
             liftdebug = liftForce;
             AOAYAWDEBUG = AoA_Yaw;
@@ -74,7 +74,7 @@ namespace SaccFlightAndVehicles
         {
             if (DrawDebugGizmos)
             {
-                Gizmos.DrawRay(transform.position, -VehicleRigidbody.velocity * DebugLineSizeVEL);
+                Gizmos.DrawRay(transform.position, -VehicleRigidbody.linearVelocity * DebugLineSizeVEL);
 
                 Gizmos.DrawRay(transform.position, GEDEBUGVEC * DebugLineSizeGE);
                 Gizmos.matrix = transform.localToWorldMatrix;

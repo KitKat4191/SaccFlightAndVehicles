@@ -217,7 +217,7 @@ namespace SaccFlightAndVehicles
 
 
             //rest is same as fixedupdate with some stuff removed
-            Vector3 Vel = VehicleRigidbody.velocity;
+            Vector3 Vel = VehicleRigidbody.linearVelocity;
             Vector3 TopOfFloat = FloatPoints[i].position + (Vector3.up * FloatRadius);
             Vector3 Waves = Vector3.zero;
             if (!HitLandLast[i])
@@ -276,7 +276,7 @@ namespace SaccFlightAndVehicles
                     return;
                 else
                     sleeping = false;
-            Vector3 Vel = VehicleRigidbody.velocity;
+            Vector3 Vel = VehicleRigidbody.linearVelocity;
             Vector3 TopOfFloat = FloatPoints[currentfloatpoint].position + (Vector3.up * FloatRadius);
             Vector3 Waves = Vector3.zero;
             if (!HitLandLast[currentfloatpoint])
@@ -364,11 +364,11 @@ namespace SaccFlightAndVehicles
                     if (Vector3.Dot(Vel, -up) > 0)//rolling into turn?
                     {
                         right = right.normalized * ((RightY * HoverBikeTurningStrength));
-                        VehicleRigidbody.AddForce(right * -sidespeed * DepthMaxd, ForceMode.Acceleration);
+                        SaccForce.AddForce(VehicleRigidbody, right * -sidespeed * DepthMaxd, false);
                     }
                     float BackThrustAmount = -((Vector3.Dot(Vel, forward)) * BackThrustStrength);
                     if (BackThrustAmount > 0)
-                    { VehicleRigidbody.AddForce(forward * BackThrustAmount * DepthMaxd * (float)SAVControl.GetProgramVariable("ThrottleInput"), ForceMode.Acceleration); }
+                    { SaccForce.AddForce(VehicleRigidbody, forward * BackThrustAmount * DepthMaxd * (float)SAVControl.GetProgramVariable("ThrottleInput"), false); }
                 }
                 else
                 {
@@ -379,10 +379,10 @@ namespace SaccFlightAndVehicles
                 FloatPointForce[currentfloatpoint] += DirectionalDrag;
                 for (int i = 0; i != FloatPoints.Length; i++)
                 {
-                    VehicleRigidbody.AddForceAtPosition(FloatPointForce[i], FloatPoints[i].position, ForceMode.VelocityChange);
+                    SaccForce.AddForceAtPosition(VehicleRigidbody, FloatPointForce[i], FloatPoints[i].position, true);
                 }
-                VehicleRigidbody.AddTorque(-VehicleRigidbody.angularVelocity * DepthMaxd * WaterRotDrag, ForceMode.Acceleration);
-                VehicleRigidbody.AddForce(-VehicleRigidbody.velocity * DepthMaxd * WaterVelDrag, ForceMode.Acceleration);
+                SaccForce.AddTorque(VehicleRigidbody, -VehicleRigidbody.angularVelocity * DepthMaxd * WaterRotDrag, false);
+                SaccForce.AddForce(VehicleRigidbody, -VehicleRigidbody.linearVelocity * DepthMaxd * WaterVelDrag, false);
             }
             else
             { if (SAVControl && !HoverBike) { SAVControl.SetProgramVariable("Floating", false); } }

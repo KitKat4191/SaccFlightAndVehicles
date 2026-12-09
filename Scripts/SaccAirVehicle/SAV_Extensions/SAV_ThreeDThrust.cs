@@ -570,7 +570,7 @@ namespace SaccFlightAndVehicles
         {
             if (IsOwner && !ControlsWind)
             {
-                VehicleRB.AddForce(ThreeDThrottle, ForceMode.Acceleration);
+                SaccForce.AddForce(VehicleRB, ThreeDThrottle, false);
             }
         }
         public void SFEXT_O_TakeOwnership()

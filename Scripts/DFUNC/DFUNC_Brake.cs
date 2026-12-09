@@ -204,15 +204,15 @@ namespace SaccFlightAndVehicles
                             Rigidbody gdhr = (Rigidbody)SAVControl.GetProgramVariable("GDHitRigidbody");
                             if (gdhr)
                             {
-                                float RBSpeed = ((Vector3)SAVControl.GetProgramVariable("CurrentVel") - gdhr.velocity).magnitude;
+                                float RBSpeed = ((Vector3)SAVControl.GetProgramVariable("CurrentVel") - gdhr.linearVelocity).magnitude;
                                 if (BrakeInput > 0 && RBSpeed < GroundBrakeSpeed && !_DisableGroundBrake)
                                 {
-                                    Vector3 speed = (VehicleRigidbody.GetPointVelocity(GroundBrakeForcePosition.position) - gdhr.velocity).normalized;
+                                    Vector3 speed = (VehicleRigidbody.GetPointVelocity(GroundBrakeForcePosition.position) - gdhr.linearVelocity).normalized;
                                     speed = Vector3.ProjectOnPlane(speed, EntityControl.transform.up);
                                     Vector3 BrakeForce = speed.normalized * BrakeInput * BrakeStrength * DeltaTime;
                                     if (speed.sqrMagnitude < BrakeForce.sqrMagnitude)
                                     { BrakeForce = speed; }
-                                    VehicleRigidbody.AddForceAtPosition(-speed * BrakeInput * BrakeStrength * DeltaTime, GroundBrakeForcePosition.position, ForceMode.VelocityChange);
+                                    SaccForce.AddForceAtPosition(VehicleRigidbody, -speed * BrakeInput * BrakeStrength * DeltaTime, GroundBrakeForcePosition.position, true);
                                 }
                             }
                             else
@@ -224,7 +224,7 @@ namespace SaccFlightAndVehicles
                                     Vector3 BrakeForce = speed.normalized * BrakeInput * BrakeStrength * DeltaTime;
                                     if (speed.sqrMagnitude < BrakeForce.sqrMagnitude)
                                     { BrakeForce = speed; }//this'll stop the vehicle exactly
-                                    VehicleRigidbody.AddForceAtPosition(-BrakeForce, GroundBrakeForcePosition.position, ForceMode.VelocityChange);
+                                    SaccForce.AddForceAtPosition(VehicleRigidbody, -BrakeForce, GroundBrakeForcePosition.position, true);
                                 }
                             }
                         }
@@ -280,17 +280,17 @@ namespace SaccFlightAndVehicles
                             { gdhr = (Rigidbody)SAVControl.GetProgramVariable("GDHitRigidbody"); }
                             if (gdhr)
                             {
-                                float RBSpeed = ((Vector3)SAVControl.GetProgramVariable("CurrentVel") - gdhr.velocity).magnitude;
+                                float RBSpeed = ((Vector3)SAVControl.GetProgramVariable("CurrentVel") - gdhr.linearVelocity).magnitude;
                                 if (RBSpeed < GroundBrakeSpeed && !_DisableGroundBrake)
                                 {
-                                    VehicleRigidbody.velocity = Vector3.MoveTowards(VehicleRigidbody.velocity, gdhr.GetPointVelocity(EntityControl.CenterOfMass.position), BrakeStrength * DeltaTime);
+                                    VehicleRigidbody.linearVelocity = Vector3.MoveTowards(VehicleRigidbody.linearVelocity, gdhr.GetPointVelocity(EntityControl.CenterOfMass.position), BrakeStrength * DeltaTime);
                                 }
                             }
                             else
                             {
                                 if (Speed < GroundBrakeSpeed && !_DisableGroundBrake)
                                 {
-                                    VehicleRigidbody.velocity = Vector3.MoveTowards(VehicleRigidbody.velocity, Vector3.zero, BrakeStrength * DeltaTime);
+                                    VehicleRigidbody.linearVelocity = Vector3.MoveTowards(VehicleRigidbody.linearVelocity, Vector3.zero, BrakeStrength * DeltaTime);
                                 }
                             }
                         }

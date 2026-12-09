@@ -148,7 +148,7 @@ namespace SaccFlightAndVehicles
         Vector3 RotForce;
         void FixedUpdate()
         {
-            VehicleRigidbody.AddRelativeTorque(RotForce, ForceMode.Acceleration);
+            SaccForce.AddRelativeTorque(VehicleRigidbody, RotForce, false);
         }
         public void SFEXT_O_Grounded()
         {

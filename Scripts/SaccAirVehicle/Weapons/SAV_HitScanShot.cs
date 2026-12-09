@@ -297,7 +297,7 @@ namespace SaccFlightAndVehicles
                         if (DamageFalloff > 0)
                         {
                             if (!thisRB.isKinematic && Networking.IsOwner(thisRB.gameObject))
-                                thisRB.AddForce(KnockbackStrength_rigidbody * DamageFalloff * explosionDirRB.normalized, KnockbackIgnoreMass ? ForceMode.VelocityChange : ForceMode.Impulse);
+                                thisRB.AddForce(KnockbackStrength_rigidbody * DamageFalloff * (KnockbackIgnoreMass ? thisRB.mass : 1f) * explosionDirRB.normalized, ForceMode.Impulse);
                             if (IsOwner)
                             {
                                 SaccEntity hitEntity = thisRB.GetComponent<SaccEntity>();
