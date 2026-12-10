@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: DFUNC_Flares
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: e44f400c3c71fd046b2fd1ea2521aba6,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: 16a10dc84fec68c42815bfe6ecc76491,
     type: 2}
   udonAssembly: 
   assemblyError: 

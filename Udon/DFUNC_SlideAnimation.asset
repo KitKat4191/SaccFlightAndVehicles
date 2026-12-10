@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: DFUNC_SlideAnimation
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: 3b7d67207a916674da07fb4275bb9d8a,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: 13b14afb9bde7c04e9f4ca723b098bde,
     type: 2}
   udonAssembly: 
   assemblyError: 

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: SaccRacePenaltyTrigger
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: 2b01842d2530ac445ba74631cbe07b85,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: 31ae71ca181489a48a53280c632aa5e8,
     type: 2}
   udonAssembly: 
   assemblyError: 

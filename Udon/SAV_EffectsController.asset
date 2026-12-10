@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: SAV_EffectsController
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: a57c2ccc216062347b0cd91ca83536da,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: 36db092217f7252419b0f415b4395080,
     type: 2}
   udonAssembly: 
   assemblyError: 

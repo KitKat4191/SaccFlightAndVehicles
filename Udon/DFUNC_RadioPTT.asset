@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: DFUNC_RadioPTT
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: 08232fa238aafcb49a5781b036f51839,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: 0e4676a0fcc7b5f468b5135f3237fcc0,
     type: 2}
   udonAssembly: 
   assemblyError: 
@@ -98,9 +98,7 @@ MonoBehaviour:
       Data: 6|UnityEngine.HeaderAttribute, UnityEngine.CoreModule
     - Name: header
       Entry: 1
-      Data: "PTT Can only be used by the owner of the SAV_Radio\nIf you want more
-        than one person to be able to use PTT\n you must have another SAV_Radio in
-        their PassengerFunctions"
+      Data: PTT Can be used by a passenger on the pilot's radio.
     - Name: 
       Entry: 8
       Data: 
